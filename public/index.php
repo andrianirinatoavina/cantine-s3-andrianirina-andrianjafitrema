@@ -220,4 +220,146 @@ Flight::route('POST /reserver', function () {
     ]);
 
 });
+// =====================================
+// T6 - R8 : ANNULATION AVEC REMBOURSEMENT
+// =====================================
+
+Flight::route('POST /annuler/@id', function (string $id) {
+
+    $pdo = Database::connexion();
+
+    $donnees = Flight::request()->data->getData();
+    $dateJour = trim((string) ($donnees['date_jour'] ?? ''));
+
+    $message = null;
+    $type = 'erreur';
+
+    // R8 : vérifier la date du jour
+    $jour = DateTime::createFromFormat('!Y-m-d', $dateJour);
+    $erreursDate = DateTime::getLastErrors();
+
+    $dateValide = $jour !== false
+        && $jour->format('Y-m-d') === $dateJour
+        && ($erreursDate === false
+            || ($erreursDate['warning_count'] === 0
+                && $erreursDate['error_count'] === 0));
+
+    if (!$dateValide) {
+
+        $message = 'R8 : date du jour invalide.';
+
+    } else {
+
+        // Chercher la réservation
+        $stmt = $pdo->prepare(
+            'SELECT * FROM reservations WHERE id = :id'
+        );
+
+        $stmt->execute([':id' => $id]);
+        $reservation = $stmt->fetch();
+
+        // Vérifier que la réservation existe
+        if (!$reservation) {
+
+            $message = 'R8 : réservation introuvable.';
+
+        }
+
+        // Vérifier qu'elle n'est pas déjà annulée
+        elseif ($reservation['statut'] === 'annulee') {
+
+            $message = 'R8 : cette réservation est déjà annulée.';
+
+        } else {
+
+            // Calculer l'écart entre la date du jour
+            // et le premier jour de la réservation
+            $debut = DateTime::createFromFormat(
+                '!Y-m-d',
+                $reservation['date_debut']
+            );
+
+            $ecart = (int) $jour->diff($debut)->format('%r%a');
+
+            // Une réservation déjà commencée ne peut pas être annulée
+            if ($ecart < 0) {
+
+                $message = 'R8 : la réservation a déjà commencé.';
+
+            } else {
+
+                // Déterminer le pourcentage de remboursement
+                if ($ecart >= 7) {
+
+                    $pourcentage = 100;
+
+                } elseif ($ecart >= 3) {
+
+                    $pourcentage = 50;
+
+                } else {
+
+                    $pourcentage = 0;
+
+                }
+
+                // Calculer le remboursement en division entière
+                $remboursement = intdiv(
+                    (int) $reservation['montant'] * $pourcentage,
+                    100
+                );
+
+                // Mettre à jour la réservation sans supprimer la ligne
+                $stmt = $pdo->prepare("
+                    UPDATE reservations
+                    SET statut = 'annulee',
+                        date_annulation = :dateJour,
+                        remboursement = :remboursement
+                    WHERE id = :id
+                      AND statut = 'confirmee'
+                ");
+
+                $stmt->execute([
+                    ':dateJour' => $dateJour,
+                    ':remboursement' => $remboursement,
+                    ':id' => $id
+                ]);
+
+                if ($stmt->rowCount() === 1) {
+
+                    $type = 'succes';
+
+                    $message = 'Réservation annulée avec succès. '
+                        . 'Remboursement : '
+                        . number_format($remboursement, 0, '', ' ')
+                        . ' Ar (' . $pourcentage . ' %).';
+
+                } else {
+
+                    $message = 'R8 : impossible d’annuler cette réservation.';
+
+                }
+            }
+        }
+    }
+
+    // Réafficher la page avec les réservations actualisées
+    Flight::render('accueil', [
+
+        'reservations' => $pdo->query(
+            'SELECT * FROM reservations ORDER BY date_debut, id'
+        )->fetchAll(),
+
+        'menus' => $pdo->query(
+            'SELECT code, libelle, prix FROM menus ORDER BY prix'
+        )->fetchAll(),
+
+        'message' => $message,
+        'type' => $type,
+        'saisie' => [],
+        'dateJour' => $dateJour
+
+    ]);
+
+});
 Flight::start();

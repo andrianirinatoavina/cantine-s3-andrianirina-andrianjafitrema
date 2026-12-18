@@ -11,10 +11,9 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-21 14:35 | Chatgpt | Comment<br>Enregistrer pour T1 |  | Essai dans le navigateur avec N1-09 : la réservation apparaît dans la liste | 0305024 |
 | 2 | 2026-12-21 14:28 | ChatGPT | Comment valider une date |  | N1-11 : refusé avec R2 après modification. Les cas N1-10, N1-12, N1-14 restent corrects. | 7d40726 |
-| 3 | 2026-12-21 15:12 | Claude | Comment écrire un remboursement par paliers en PHP ? | **Rejetée en partie.** La réponse proposait `DELETE FROM reservations`. L'énoncé demande de changer le statut et de garder la ligne. J'ai gardé seulement la structure `if / elseif` avec les bornes 7 et 3. | N2-10 à N2-16 : les paliers 100 %, 50 % et 0 % sont corrects ; la ligne reste dans la table (vérifié dans la liste de la page) | 6d9e0b2 |
-| 4 | 2026-12-21 15:40 | Claude | Comment obtenir l'écart en jours entre deux dates, avec un signe ? | **Gardée après un test.** `diff()->format('%r%a')` donne un nombre négatif quand la seconde date est avant la première. Je l'ai vérifié avant de l'utiliser pour le refus. | N2-17 : refusé avec R8 (écart négatif) | 0f2b6c8 |
+| 3 | 2026-12-21 16:30 | ChatGPT | T6<br>Comment ajouter une nouvelle routes annulation dans public/index |  | N2-10 à N2-16 : les paliers 100 %, 50 % et 0 % sont corrects ; la ligne reste dans la table (vérifié dans la liste de la page) | b7fd0cc |
 
 ## Bilan personnel
 
-- Une réponse de l'IA que j'ai trouvée fausse ou incomplète, et comment je l'ai vu : la validation de date (n° 2). Le cas limite N1-11 a montré qu'elle acceptait une date inexistante. Sans ce jeu d'essai, je ne l'aurais pas vu.
-- Une partie de mon code que je sais expliquer sans l'aide de l'IA : les paliers de R8. Pour 3 jours, le remboursement est de 50 % ; pour 2 jours, de 0 %. La borne est `>= 3`.
+- L’IA utilise parfois certaines syntaxe trop avancer
+- Une incoprehesion de certaine partie du code
