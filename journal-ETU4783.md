@@ -15,7 +15,7 @@
 | 2026-12-21 13:53 | Dépôt public créé, premier commit « Projet de départ » | 8b69a0c42b977809d62655<br>a1c009628fda013ea7 |  |  |
 | 2026-12-21 14:25 | T1 : route `POST /reserver R1 demande a ia pour R1 R2` | 6f3f90b06aa07e6e2e<br>ef052d3409a2ea2e8c8185 |  |  |
 | 2026-12-21 14:29 | T2 : R3 (nom, couverts, menu) et R4 (dates, durée) | 520e2d09b195ffd5bec6<br>0aabc64b40eb1ddcb60d |  |  |
-|  |  |  |  |  |
+| 2026-12-21 14:29 |  |  |  |  |
 | 2026-12-21 14:42 | T4 : jeux d'essai du niveau 1 sur le code de Miora (R3 et R4) | 5a0c9e7 | N1-15 à N1-24 : tout réussi sauf N1-22 (refusé à tort) | J'ai expliqué le problème à Miora : les réservations annulées étaient comptées. Elle a corrigé en 71d3e8a (voir son journal). |
 | 2026-12-21 14:50 | Journal du niveau 1 et étiquette `niveau-1` | e2c58a4 | N1-01 à N1-24 : les 24 cas réussis après correction | Étiquette posée sur ce commit et poussée |
 | 2026-12-21 15:10 | T6 : route `POST /annuler/@id` et R8 (trois paliers, statut, refus) | 6d9e0b2 | N2-10 à N2-16, N2-18, N2-19 | Relu par Miora : elle a testé N2-17 (réservation déjà commencée) : l'annulation était acceptée. |
