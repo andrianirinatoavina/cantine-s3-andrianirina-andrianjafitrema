@@ -87,9 +87,9 @@ Pour l'arrondi à la centaine supérieure, les résultats à obtenir sont : 4 95
 
 ### Niveau 1
 
-1. Parce que le Formulaire HTML est cote client donc il n y a aucune verification fait par le serveur et impossible de valider les donne recues
-2.
-3.
+1. Parce que le Formulaire HTML est cote client donc il n y a aucune verification fait par le serveur et impossible de valider les donne recues mais quelqu un peux le contourner et envoeyr une requete directement
+2. La methode CouvertDejaSevie dans src disponibilite.phpa un statu confime donc on compte que les reservations confirme. Donc si on laisse tomber cette condition alors les 50 couvert de madame Hanta serait encore conpter. Alors on refuse
+3. Cela permet d'afficher un seul message d'erreur, toujours selon la même priorité, et de rendre le comportement du programme prévisible. Par exemple, si un client saisit 0 couvert et choisit une date de début égale à la date du jour, il viole R1 et R3. Le programme affiche uniquement l'erreur R1, car elle est vérifiée avant R3.
 
 ### Niveau 2
 
