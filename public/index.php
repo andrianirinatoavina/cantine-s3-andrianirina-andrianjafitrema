@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -126,6 +127,26 @@ Flight::route('POST /reserver', function () {
         }
     }
 
+        // =====================================
+    // T3 - R3 et R4 : DÉLAI ET DISPONIBILITÉ
+    // =====================================
+
+    if ($message === null) {
+
+        // La date du jour vient du formulaire : on vérifie qu'elle est valide
+        $jour = DateTime::createFromFormat('!Y-m-d', $dateJour);
+
+        if ($jour === false || $jour->format('Y-m-d') !== $dateJour) {
+
+            $message = 'R2 : la date du jour doit être valide et au format AAAA-MM-JJ.';
+
+        } else {
+
+            // R3 d'abord, puis R4 : le premier refus s'affiche seul
+            $message = Disponibilite::verifierDelai($dateDebut, $dateJour)
+                ?? Disponibilite::verifierDisponibilite($pdo, $dateDebut, $dateFin, (int) $texteCouverts);
+        }
+    }
     // =====================================
     // T1 : ENREGISTREMENT
     // =====================================
