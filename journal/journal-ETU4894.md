@@ -15,13 +15,13 @@
 | 2026-12-18 14:10 | Clone du dépôt, `composer install`, `php bin/init-db.php`, page affichée                                                             | 8b69a0c        | Page d'accueil affichée                                              |
 | 2026-12-18 15:52 | Relecture de T1 de Toavina (route `POST /reserver`)                                                                                  | c7707ce        | [ex. N1-09, N1-17]                                                   |
 | 2026-12-18 14:30 | T3 : R3 (délai de 2 jours) et R4 (disponibilité jour par jour), fichier `src/Disponibilite.php`                                      | 8281698        | N1-15, N1-16, N1-17, N1-18, N1-19, N1-20, N1-21, N1-22, N1-23, N1-24 |
-| 2026-12-18 15:53 | Relecture de T2 de Toavina (R1 et R2)                                                                                                | 787888d        | [cas que j'ai testés, ex. N1-11]                                     |
-| 2026-12-18 15:30 | T4 : jeux d'essai de R1 et R2 sur le code de Toavina                                                                                 | 316b768        | N1-01 à N1-14 [indiquer ceux qui ont échoué]                         |
-| 2026-12-18 16:16 | Fin du niveau 1 : journal du niveau 1, vérification de l'étiquette `niveau-1`                                                        | 909a5dc        | N1-01 à N1-24 [les 24 cas réussis ?]                                 |
+| 2026-12-18 15:53 | Relecture de T2 de Toavina (R1 et R2)                                                                                                | 787888d        | N1-11                                                                |
+| 2026-12-18 15:30 | T4 : jeux d'essai de R1 et R2 sur le code de Toavina                                                                                 | 316b768        | N1-01 à N1-14                                                        |
+| 2026-12-18 16:16 | Fin du niveau 1 : journal du niveau 1, vérification de l'étiquette `niveau-1`                                                        | 909a5dc        | N1-01 à N1-24                                                        |
 | 2026-12-18 16:mm | T5 : fonction de calcul du montant (R5, R6, R7) dans un fichier à part, enregistrement du montant, message de succès avec le montant | 374dd3e        | N2-01, N2-02, N2-03, N2-04, N2-05, N2-06, N2-07, N2-08, N2-09        |
-| 2026-12-18 hh:mm | Relecture de T6 de Toavina (route `POST /annuler/@id`, R8)                                                                           | <hash>         | [cas que j'ai testés, ex. N2-17]                                     |
+| 2026-12-18 hh:mm | Relecture de T6 de Toavina (route `POST /annuler/@id`, R8)                                                                           |                | N2-17                                                                |
 | 2026-12-18 hh:mm | T7 : jeux d'essai de R8 sur le code de Toavina (la base est recréée avec `php bin/init-db.php` pour rejouer un cas)                  | <hash>         | N2-10 à N2-19 [indiquer ceux qui ont échoué]                         |
-| 2026-12-18 hh:mm | T8 : réponses aux questions de réflexion dans `NOTES.md`, vérification du dépôt en ligne                                             | <hash>         | [Les 43 cas relus une dernière fois ?]                               |
+| 2026-12-18 hh:mm | T8 : réponses aux questions de réflexion dans `NOTES.md`, vérification du dépôt en ligne                                             | 828350d        |                                                                      |
 
 > **Bonus facultatif** (à garder seulement si le niveau 2 est terminé et vérifié) :
 >
