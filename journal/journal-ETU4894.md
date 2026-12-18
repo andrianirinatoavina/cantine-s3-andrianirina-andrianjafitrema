@@ -20,14 +20,8 @@
 | 2026-12-18 16:16 | Fin du niveau 1 : journal du niveau 1, vérification de l'étiquette `niveau-1`                                                        | 909a5dc        | N1-01 à N1-24                                                        |
 | 2026-12-18 16:17 | T5 : fonction de calcul du montant (R5, R6, R7) dans un fichier à part, enregistrement du montant, message de succès avec le montant | 374dd3e        | N2-01, N2-02, N2-03, N2-04, N2-05, N2-06, N2-07, N2-08, N2-09        |
 | 2026-12-18 16:15 | Relecture de T6 de Toavina (route `POST /annuler/@id`, R8)                                                                           | f68f37c        | N2-17                                                                |
-| 2026-12-18 16:17 | T7 : jeux d'essai de R8 sur le code de Toavina (la base est recréée avec `php bin/init-db.php` pour rejouer un cas)                  |                | N2-10 à N2-19 [indiquer ceux qui ont échoué]                         |
+| 2026-12-18 16:17 | T7 : jeux d'essai de R8 sur le code de Toavina (la base est recréée avec `php bin/init-db.php` pour rejouer un cas)                  | 9796f7d        | N2-10 à N2-19 [indiquer ceux qui ont échoué]                         |
 | 2026-12-18 16:15 | T8 : réponses aux questions de réflexion dans `NOTES.md`, vérification du dépôt en ligne                                             | 828350d        |                                                                      |
-
-> **Bonus facultatif** (à garder seulement si le niveau 2 est terminé et vérifié) :
->
-> | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
-> |---|---|---|---|---|
-> | 2026-12-18 hh:mm | B1 : pas de chevauchement pour un même client (après R4) | <hash> | B1-01, B1-02, B1-03, B1-04 | [à compléter] |
 
 ## Difficultés rencontrées
 
