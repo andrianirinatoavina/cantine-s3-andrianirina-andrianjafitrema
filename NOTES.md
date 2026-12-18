@@ -93,6 +93,6 @@ Pour l'arrondi à la centaine supérieure, les résultats à obtenir sont : 4 95
 
 ### Niveau 2
 
-1.
-2.
-3.
+1. En PHP, `0.1 + 0.2 == 0.3` donne `false`. En réalité, `0.1 + 0.2` vaut `0.30000000000000004` : l'ordinateur stocke les nombres à virgule en binaire, et beaucoup de décimaux (comme 0.1) ne peuvent pas être représentés exactement. Il reste donc de petites erreurs, et elles s'accumulent dans les calculs. Pour de l'argent, une erreur d'un centième d'Ariary est inacceptable : on garde donc des entiers (Ariary), qui sont exacts, et on utilise `intdiv` pour les divisions.
+2. Si on supprimait la ligne, on perdrait par exemple le montant d'origine de la réservation et la date d'annulation (ou le montant remboursé). On perdrait aussi la preuve que la réservation a existé, utile pour la comptabilité ou si le client conteste. En gardant la ligne avec `statut = 'annulee'`, on peut toujours consulter tout l'historique, et la réservation annulée ne compte plus dans la disponibilité (R4).
+3. Avec la date du jour en paramètre, un jeu d'essai donne le même résultat n'importe quel jour : tous nos cas utilisent le 2026-03-02, quelle que soit la date réelle de l'ordinateur. Cela permet aussi de tester des cas limites (écart de 2 jours, de 7 jours, réservation déjà commencée) sans attendre et sans changer l'horloge de l'ordinateur. Avec `date()`, les résultats changeraient chaque jour, et le binôme comme l'enseignant n'obtiendraient pas les mêmes résultats.
