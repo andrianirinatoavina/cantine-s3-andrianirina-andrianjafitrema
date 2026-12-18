@@ -19,8 +19,6 @@
 | 2026-12-21 15:40 | T4 : jeux d'essai du niveau 1 sur le code de Miora (R3 et R4) | 5a0c9e7 | N1-15 à N1-24 : tout réussi sauf N1-22 | J'ai expliqué le problème à Miora : les réservations annulées étaient comptées. Elle a corrigé en 71d3e8a (voir son journal). |
 | 2026-12-21 16:10 | Journal du niveau 1 et étiquette `niveau-1` | e2c58a4 | N1-01 à N1-24 : les 24 cas réussis après correction | Étiquette posée sur ce commit et poussée |
 | 2026-12-21 16:30 | T6 : route `POST /annuler/@id` et R8 (trois paliers, statut, refus) | b7fd0cc | N2-10 à N2-16, N2-18, N2-19 | Relu par Miora : elle a testé N2-17 (réservation déjà commencée) : l'annulation était acceptée. |
-| 2026-12-21 15:50 | T7 : jeux d'essai du niveau 2 sur le code de Miora (R5 à R7) | 4b7e913 | N2-01 à N2-09 : tout réussi après sa correction de l'arrondi | Voir le journal de Miora pour la correction a47c3e9 |
-| 2026-12-21 16:05 | T8 : journaux, réponses dans `NOTES.md`, étiquette `niveau-2` | f09a7d6 | Les 43 cas relus une dernière fois | Dépôt vérifié en navigation privée avec Miora : étiquettes et dossier `journal/` visibles |
 
 ## Difficultés rencontrées
 
