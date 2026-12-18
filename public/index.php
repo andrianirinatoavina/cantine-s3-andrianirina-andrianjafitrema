@@ -23,5 +23,81 @@ Flight::route('GET /', function () {
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
+Flight::route('POST /reserver', function () {
 
+    $pdo = Database::connexion();
+
+    // T1 : récupérer les données du formulaire
+    $donnees = Flight::request()->data->getData();
+
+    $client = trim((string) ($donnees['client'] ?? ''));
+    $menu = (string) ($donnees['menu'] ?? '');
+    $texteCouverts = trim((string) ($donnees['couverts'] ?? ''));
+    $dateDebut = (string) ($donnees['date_debut'] ?? '');
+    $dateFin = (string) ($donnees['date_fin'] ?? '');
+    $dateJour = (string) ($donnees['date_jour'] ?? '2026-03-02');
+
+    $message = null;
+    $type = 'succes';
+
+    // =====================================
+    // T1 : ENREGISTREMENT
+    // =====================================
+
+    if ($message === null) {
+
+        $stmt = $pdo->prepare("
+            INSERT INTO reservations
+            (client, menu, couverts, date_debut, date_fin,
+             montant, statut, date_reservation)
+            VALUES
+            (:client, :menu, :couverts, :debut, :fin,
+             0, 'confirmee', :dateJour)
+        ");
+
+        $stmt->execute([
+            ':client' => $client,
+            ':menu' => $menu,
+            ':couverts' => (int) $texteCouverts,
+            ':debut' => $dateDebut,
+            ':fin' => $dateFin,
+            ':dateJour' => $dateJour
+        ]);
+
+        $message = 'Réservation enregistrée avec succès !';
+
+    } else {
+
+        $type = 'erreur';
+
+    }
+
+    // =====================================
+    // T1 : RÉAFFICHER LA PAGE
+    // =====================================
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query(
+            'SELECT * FROM reservations ORDER BY date_debut, id'
+        )->fetchAll(),
+
+        'menus' => $pdo->query(
+            'SELECT code, libelle, prix FROM menus ORDER BY prix'
+        )->fetchAll(),
+
+        'message' => $message,
+        'type' => $type,
+
+        'saisie' => [
+            'client' => $client,
+            'menu' => $menu,
+            'couverts' => $texteCouverts,
+            'date_debut' => $dateDebut,
+            'date_fin' => $dateFin
+        ],
+
+        'dateJour' => $dateJour
+    ]);
+
+});
 Flight::start();
