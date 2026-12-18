@@ -2,10 +2,10 @@
 
 ## Le binôme
 
-|  | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
-| --- | --- | --- | --- |
-| Étudiant A | Andrianirina Toavina Philippe | ETU4783 | [**andrianirinatoavina**](https://github.com/andrianirinatoavina) |
-| Étudiant B | ANDRIANJAFITREMA MAZAVA Dylan Isaia | ETU4894 | mazavadylan-glitch |
+|            | Nom et prénom                       | Numéro d'étudiant | Identifiant GitHub ou GitLab                                      |
+| ---------- | ----------------------------------- | ----------------- | ----------------------------------------------------------------- |
+| Étudiant A | Andrianirina Toavina Philippe       | ETU4783           | [**andrianirinatoavina**](https://github.com/andrianirinatoavina) |
+| Étudiant B | ANDRIANJAFITREMA MAZAVA Dylan Isaia | ETU4894           | mazavadylan-glitch                                                |
 
 Adresse du dépôt public : https://github.com/andrianirinatoavina/cantine-s3-toavina-dylan
 
