@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
 use App\Disponibilite;
+use App\Tarif;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -151,7 +152,17 @@ Flight::route('POST /reserver', function () {
     // T1 : ENREGISTREMENT
     // =====================================
 
-    if ($message === null) {
+        if ($message === null) {
+
+        // T5 : calcul du montant (R5, R6, R7)
+        $stmt = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+        $stmt->execute([':code' => $menu]);
+        $prixCouvert = (int) $stmt->fetchColumn();
+
+        $nbJours = (int) (new DateTime($dateDebut))->diff(new DateTime($dateFin))->format('%a') + 1;
+        $ecart = (int) (new DateTime($dateJour))->diff(new DateTime($dateDebut))->format('%r%a');
+
+        $montant = Tarif::calculerMontant($prixCouvert, (int) $texteCouverts, $nbJours, $ecart);
 
         $stmt = $pdo->prepare("
             INSERT INTO reservations
@@ -159,7 +170,7 @@ Flight::route('POST /reserver', function () {
              montant, statut, date_reservation)
             VALUES
             (:client, :menu, :couverts, :debut, :fin,
-             0, 'confirmee', :dateJour)
+             :montant, 'confirmee', :dateJour)
         ");
 
         $stmt->execute([
@@ -168,10 +179,12 @@ Flight::route('POST /reserver', function () {
             ':couverts' => (int) $texteCouverts,
             ':debut' => $dateDebut,
             ':fin' => $dateFin,
+            ':montant' => $montant,
             ':dateJour' => $dateJour
         ]);
 
-        $message = 'Réservation enregistrée avec succès !';
+        $message = 'Réservation enregistrée avec succès ! Montant : '
+            . number_format($montant, 0, '', ' ') . ' Ar';
 
     } else {
 

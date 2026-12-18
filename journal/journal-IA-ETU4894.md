@@ -19,4 +19,3 @@
 
 - Une réponse de l'IA que j'ai trouvée fausse ou incomplète, et comment je l'ai vu : [décrire un cas réel. Piste à tester : date du jour « abc » dans le formulaire, sans puis avec la vérification ajoutée avant R3. Si rien n'était faux, l'écrire honnêtement.]
 - Une partie de mon code que je sais expliquer sans l'aide de l'IA : Pour R4, je regarde chaque jour de la période, un par un. Pour ce jour, j'additionne les couverts des réservations confirmées dont la période contient ce jour. Si ce total plus les couverts demandés dépasse 120, je refuse toute la demande.
-- Pour le calcul du prix, l'ordre est : base, majoration de 10 % si le début est dans 2 à 4 jours, remise de 10 % si au moins 100 repas, puis arrondi à la centaine supérieure. L'arrondi se fait avec `intdiv($montant + 99, 100) * 100` : pour 4 950, on obtient 5 049, puis 50, puis 5 000. Il se fait en dernier, car arrondir avant la remise changerait le résultat.
