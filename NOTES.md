@@ -2,12 +2,12 @@
 
 ## Le binôme
 
-| | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
-|---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+|  | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
+| --- | --- | --- | --- |
+| Étudiant A | Andrianirina Toavina Philippe | ETU4783 | [**andrianirinatoavina**](https://github.com/andrianirinatoavina) |
+| Étudiant B | ANDRIANJAFITREMA MAZAVA Dylan Isaia | ETU4894 |  |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/andrianirinatoavina/cantine-s3-toavina-dylan
 
 ---
 
@@ -15,7 +15,7 @@ Adresse du dépôt public :
 
 ### Flight : lire un formulaire et réafficher la page
 
-```php
+```
 Flight::route('POST /reserver', function () {
     $donnees = Flight::request()->data->getData();   // tableau : nom du champ => valeur
     $client = $donnees['client'] ?? '';              // '' si le champ est absent
@@ -34,7 +34,7 @@ Flight::route('POST /annuler/@id', function (string $id) {
 
 ### PDO : requête préparée
 
-```php
+```
 $pdo = Database::connexion();
 
 $stmt = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
@@ -52,7 +52,7 @@ $ligne = $stmt->fetch();             // tableau, ou false si aucune ligne
 
 ### Dates en PHP
 
-```php
+```
 // Écart en jours entre deux dates (négatif si la seconde est avant la première)
 $a = new DateTime('2026-03-02');
 $b = new DateTime('2026-03-10');
@@ -69,12 +69,11 @@ $jour->modify('+1 day');                           // 2026-03-11
 
 ### Argent : entiers seulement
 
-```php
+```
 $dixPourCent = intdiv($montant * 10, 100);   // division entière : pas de virgule
 ```
 
-Pour l'arrondi à la centaine supérieure, les résultats à obtenir sont : 4 950 → 5 000, 5 000 → 5 000, 5 001 → 5 100.
-Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis vérifiez-la sur ces trois valeurs.
+Pour l'arrondi à la centaine supérieure, les résultats à obtenir sont : 4 950 → 5 000, 5 000 → 5 000, 5 001 → 5 100. Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis vérifiez-la sur ces trois valeurs.
 
 ---
 
@@ -88,12 +87,12 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1.
+2.
+3.
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1.
+2.
+3.
