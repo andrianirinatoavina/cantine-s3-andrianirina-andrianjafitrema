@@ -18,10 +18,10 @@
 | 2026-12-18 15:53 | Relecture de T2 de Toavina (R1 et R2)                                                                                                | 787888d        | N1-11                                                                |
 | 2026-12-18 15:30 | T4 : jeux d'essai de R1 et R2 sur le code de Toavina                                                                                 | 316b768        | N1-01 à N1-14                                                        |
 | 2026-12-18 16:16 | Fin du niveau 1 : journal du niveau 1, vérification de l'étiquette `niveau-1`                                                        | 909a5dc        | N1-01 à N1-24                                                        |
-| 2026-12-18 16:mm | T5 : fonction de calcul du montant (R5, R6, R7) dans un fichier à part, enregistrement du montant, message de succès avec le montant | 374dd3e        | N2-01, N2-02, N2-03, N2-04, N2-05, N2-06, N2-07, N2-08, N2-09        |
-| 2026-12-18 hh:mm | Relecture de T6 de Toavina (route `POST /annuler/@id`, R8)                                                                           |                | N2-17                                                                |
-| 2026-12-18 hh:mm | T7 : jeux d'essai de R8 sur le code de Toavina (la base est recréée avec `php bin/init-db.php` pour rejouer un cas)                  | <hash>         | N2-10 à N2-19 [indiquer ceux qui ont échoué]                         |
-| 2026-12-18 hh:mm | T8 : réponses aux questions de réflexion dans `NOTES.md`, vérification du dépôt en ligne                                             | 828350d        |                                                                      |
+| 2026-12-18 16:17 | T5 : fonction de calcul du montant (R5, R6, R7) dans un fichier à part, enregistrement du montant, message de succès avec le montant | 374dd3e        | N2-01, N2-02, N2-03, N2-04, N2-05, N2-06, N2-07, N2-08, N2-09        |
+| 2026-12-18 16:15 | Relecture de T6 de Toavina (route `POST /annuler/@id`, R8)                                                                           | f68f37c        | N2-17                                                                |
+| 2026-12-18 16:17 | T7 : jeux d'essai de R8 sur le code de Toavina (la base est recréée avec `php bin/init-db.php` pour rejouer un cas)                  |                | N2-10 à N2-19 [indiquer ceux qui ont échoué]                         |
+| 2026-12-18 16:15 | T8 : réponses aux questions de réflexion dans `NOTES.md`, vérification du dépôt en ligne                                             | 828350d        |                                                                      |
 
 > **Bonus facultatif** (à garder seulement si le niveau 2 est terminé et vérifié) :
 >
