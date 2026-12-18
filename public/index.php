@@ -41,6 +41,92 @@ Flight::route('POST /reserver', function () {
     $type = 'succes';
 
     // =====================================
+    // T2 - R1 : VALIDATION DES SAISIES
+    // =====================================
+
+    // Vérifier le nom : entre 1 et 40 caractères
+    if (mb_strlen($client) < 1 || mb_strlen($client) > 40) {
+
+        $message = 'R1 : le nom doit contenir entre 1 et 40 caractères.';
+
+    }
+
+    // Vérifier que les couverts sont un entier
+    elseif (!preg_match('/^[0-9]+$/', $texteCouverts)) {
+
+        $message = 'R1 : le nombre de couverts doit être un entier.';
+
+    }
+
+    // Vérifier que les couverts sont entre 1 et 50
+    elseif ((int) $texteCouverts < 1 || (int) $texteCouverts > 50) {
+
+        $message = 'R1 : le nombre de couverts doit être entre 1 et 50.';
+
+    }
+
+    // Vérifier que le menu existe
+    else {
+
+        $stmt = $pdo->prepare(
+            'SELECT COUNT(*) FROM menus WHERE code = :code'
+        );
+
+        $stmt->execute([':code' => $menu]);
+
+        if ((int) $stmt->fetchColumn() === 0) {
+            $message = 'R1 : le menu choisi n’existe pas.';
+        }
+    }
+
+    // =====================================
+    // T2 - R2 : VALIDATION DES DATES
+    // =====================================
+
+    if ($message === null) {
+
+        // Vérifier le format et l'existence des dates
+        $debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
+        $erreursDebut = DateTime::getLastErrors();
+
+        $fin = DateTime::createFromFormat('!Y-m-d', $dateFin);
+        $erreursFin = DateTime::getLastErrors();
+
+        $debutValide = $debut !== false
+            && $debut->format('Y-m-d') === $dateDebut
+            && ($erreursDebut === false ||
+                ($erreursDebut['warning_count'] === 0 && $erreursDebut['error_count'] === 0));
+
+        $finValide = $fin !== false
+            && $fin->format('Y-m-d') === $dateFin
+            && ($erreursFin === false ||
+                ($erreursFin['warning_count'] === 0 && $erreursFin['error_count'] === 0));
+
+        if (!$debutValide || !$finValide) {
+
+            $message = 'R2 : les dates doivent être valides et au format AAAA-MM-JJ.';
+
+        }
+
+        // Vérifier que la fin n'est pas avant le début
+        elseif ($fin < $debut) {
+
+            $message = 'R2 : la date de fin ne peut pas être avant la date de début.';
+
+        }
+
+        // Vérifier que la durée ne dépasse pas 5 jours
+        else {
+
+            $duree = (int) $debut->diff($fin)->format('%a') + 1;
+
+            if ($duree > 5) {
+                $message = 'R2 : la réservation ne peut pas dépasser 5 jours.';
+            }
+        }
+    }
+
+    // =====================================
     // T1 : ENREGISTREMENT
     // =====================================
 
